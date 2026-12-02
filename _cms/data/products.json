@@ -3,11 +3,12 @@
         "id": "sensaair",
         "slug": "sensaair",
         "visible": true,
-        "kicker": "Air Quality Monitor",
-        "title": "SENSAAIR",
-        "titleAccent": "",
-        "subtitle": "Real-Time Air Quality Monitoring for Healthier and Safer Spaces.",
-        "description": "Sensaair is a compact and intelligent air quality monitor designed to measure particulate matter, temperature and humidity in real time. It helps you understand your indoor air quality and take timely action for a cleaner and healthier environment.",
+        "category": "monitors",
+        "kicker": "Dust & particle monitor",
+        "title": "Sensaair",
+        "titleAccent": "Air Quality Monitor",
+        "subtitle": "See how clean the air is in your workplace, in real time, and switch on extractors automatically when dust levels rise.",
+        "description": "The Sensaair Air Quality Monitor is a compact and intelligent air quality monitor designed to measure particulate matter, temperature and humidity in real time. It helps you understand your indoor air quality and take timely action for a cleaner and healthier environment.",
         "mediaLabel": "Dimensions",
         "image": "",
         "alt": "",
@@ -67,13 +68,265 @@
         "cardImage": "/assets/products/sensaair-card.webp"
     },
     {
+        "id": "sa-fm100",
+        "slug": "sa-fm100",
+        "visible": true,
+        "category": "monitors",
+        "kicker": "Formalin (HCHO) gas monitor",
+        "title": "Formaldehyde Monitor",
+        "titleAccent": "SA-FM100",
+        "subtitle": "Real-time formaldehyde (HCHO) monitoring with colour-coded safety alerts for laboratories and workplaces.",
+        "description": "The SA-FM100 measures formaldehyde in the air continuously, from 0 to 5 ppm, and shows it on a 7” HD display with a clear Safe, Risk or Harmful alert. Every reading is logged with STEL, TWA, minimum and maximum values, and the live data and trends can be opened in any browser over WiFi.",
+        "mediaLabel": "",
+        "image": "/assets/products/sa-fm100.webp",
+        "alt": "Sensaair SA-FM100 smart formaldehyde monitor with a stainless steel front panel",
+        "customMedia": "",
+        "taglineBold": "Know the air",
+        "taglineText": "Act in time",
+        "features": [
+            "7” HD graphical display",
+            "Colour-coded safety alerts (Safe / Risk / Harmful)",
+            "Real-time data with health indication",
+            "Built-in data logging with trends",
+            "WiFi connectivity (browser-based access)",
+            "Optional HDMI output (customisable)"
+        ],
+        "highlights": [
+            {
+                "title": "Green · Safe",
+                "text": "0 – 0.75 ppm"
+            },
+            {
+                "title": "Orange · Risk",
+                "text": "0.75 – 2.0 ppm"
+            },
+            {
+                "title": "Red · Harmful",
+                "text": "2.0 – 5.0 ppm"
+            },
+            {
+                "title": "Response time",
+                "text": "< 30 seconds"
+            }
+        ],
+        "specsTitle": "Technical Specifications",
+        "specs": [
+            {
+                "label": "Model",
+                "value": "SA-FM100"
+            },
+            {
+                "label": "Measurement range",
+                "value": "0 – 5 ppm"
+            },
+            {
+                "label": "Resolution",
+                "value": "0.01 ppm"
+            },
+            {
+                "label": "Accuracy",
+                "value": "±4%"
+            },
+            {
+                "label": "Technology",
+                "value": "Sensor"
+            },
+            {
+                "label": "Response time",
+                "value": "< 30 sec"
+            },
+            {
+                "label": "Operating temperature",
+                "value": "0 – 50 °C"
+            },
+            {
+                "label": "Operating humidity",
+                "value": "10 – 90% RH"
+            },
+            {
+                "label": "Data storage",
+                "value": "1 million readings"
+            },
+            {
+                "label": "Logging",
+                "value": "STEL, TWA, Min, Max"
+            },
+            {
+                "label": "Communication",
+                "value": "WiFi"
+            },
+            {
+                "label": "Display",
+                "value": "7” HD graphical display, optional HDMI output"
+            },
+            {
+                "label": "Power",
+                "value": "230 V AC"
+            },
+            {
+                "label": "Size",
+                "value": "368 × 229 × 76 mm"
+            },
+            {
+                "label": "Weight",
+                "value": "4 kg"
+            },
+            {
+                "label": "Mounting",
+                "value": "Desktop / Wall"
+            }
+        ],
+        "applicationsTitle": "Screens & data",
+        "applications": [
+            {
+                "image": "/assets/products/sa-fm100-alerts.webp",
+                "alt": "Monitor screens in green, orange and red for safe, risk and harmful levels",
+                "title": "Colour-coded alerts",
+                "text": "Green, orange and red screens show the risk at a glance"
+            },
+            {
+                "image": "/assets/products/sa-fm100-log.webp",
+                "alt": "Monthly formaldehyde data log files in the browser",
+                "title": "Monthly data logs",
+                "text": "Download each month's readings as an Excel file"
+            },
+            {
+                "image": "/assets/products/sa-fm100-trend.webp",
+                "alt": "Chart of formaldehyde concentration against date and time",
+                "title": "Trend charts",
+                "text": "Concentration against date and time"
+            }
+        ],
+        "secondaryLabel": "",
+        "secondaryLink": "",
+        "quoteName": "Sensaair SA-FM100 - Formaldehyde Monitor",
+        "cardImage": ""
+    },
+    {
+        "id": "sa-xm100",
+        "slug": "sa-xm100",
+        "visible": true,
+        "category": "monitors",
+        "kicker": "Xylene vapour monitor",
+        "title": "Xylene Monitor",
+        "titleAccent": "SA-XM100",
+        "subtitle": "Real-time xylene monitoring with colour-coded safety alerts for laboratories and workplaces.",
+        "description": "The SA-XM100 measures xylene in the air continuously, from 0 to 500 ppm, and shows it on a 7” HD display with a clear Safe, Risky or Harmful alert. Readings are logged with STEL, minimum and maximum values and can be viewed on any digital device over WiFi.",
+        "mediaLabel": "",
+        "image": "/assets/products/sa-xm100.webp",
+        "alt": "Sensaair SA-XM100 smart xylene monitor with a stainless steel front panel",
+        "customMedia": "",
+        "taglineBold": "Know the air",
+        "taglineText": "Act in time",
+        "features": [
+            "7” HD graphical display",
+            "Colour-coded safety alerts (Safe / Risky / Harmful)",
+            "Real-time data with health indication",
+            "Built-in data logging with trends",
+            "WiFi connectivity – access through digital devices",
+            "Optional HDMI output (customisable)"
+        ],
+        "highlights": [
+            {
+                "title": "Green · Safe",
+                "text": "0 – 100 ppm"
+            },
+            {
+                "title": "Orange · Risky",
+                "text": "100 – 150 ppm"
+            },
+            {
+                "title": "Red · Harmful",
+                "text": "Above 150 ppm"
+            },
+            {
+                "title": "Booting time",
+                "text": "< 30 seconds"
+            }
+        ],
+        "specsTitle": "Technical Specifications",
+        "specs": [
+            {
+                "label": "Model",
+                "value": "SA-XM100"
+            },
+            {
+                "label": "Measurement range",
+                "value": "0 – 500 ppm"
+            },
+            {
+                "label": "Resolution",
+                "value": "1 ppm"
+            },
+            {
+                "label": "Accuracy",
+                "value": "±4%"
+            },
+            {
+                "label": "Technology",
+                "value": "Sensor"
+            },
+            {
+                "label": "Booting time",
+                "value": "< 30 sec"
+            },
+            {
+                "label": "Operating temperature",
+                "value": "0 – 50 °C"
+            },
+            {
+                "label": "Operating humidity",
+                "value": "10 – 90% RH"
+            },
+            {
+                "label": "Data storage",
+                "value": "1 million readings"
+            },
+            {
+                "label": "Logging",
+                "value": "STEL, Min, Max"
+            },
+            {
+                "label": "Communication",
+                "value": "WiFi"
+            },
+            {
+                "label": "Display",
+                "value": "7” HD graphical display, optional HDMI output"
+            },
+            {
+                "label": "Power",
+                "value": "230 V AC"
+            },
+            {
+                "label": "Size",
+                "value": "368 × 229 × 76 mm"
+            },
+            {
+                "label": "Weight",
+                "value": "4 kg"
+            },
+            {
+                "label": "Mounting",
+                "value": "Desktop / Wall"
+            }
+        ],
+        "applicationsTitle": "",
+        "applications": [],
+        "secondaryLabel": "",
+        "secondaryLink": "",
+        "quoteName": "Sensaair SA-XM100 - Xylene Monitor",
+        "cardImage": ""
+    },
+    {
         "id": "btfh-700",
         "slug": "btfh-700",
         "visible": true,
-        "kicker": "Bench Top Dry Filter",
-        "title": "SENSAAIR",
+        "category": "fume-extraction",
+        "kicker": "Soldering fume extractor",
+        "title": "Fume Extractor",
         "titleAccent": "BTFH-700",
-        "subtitle": "Efficient fume extraction and filtration for soldering processes to ensure a cleaner and healthier work environment.",
+        "subtitle": "A bench-top extractor that pulls soldering fumes away at the source and cleans them through a 3-stage filter, so operators breathe clean air.",
         "description": "",
         "mediaLabel": "",
         "image": "/assets/products/btfh-700.webp",
@@ -188,7 +441,228 @@
         ],
         "secondaryLabel": "Why soldering fumes matter",
         "secondaryLink": "#soldering-risks",
-        "quoteName": "Sensaair BTFH-700 - Bench Top Dry Filter",
+        "quoteName": "Sensaair BTFH-700 - Bench Top Fume Extractor",
+        "cardImage": ""
+    },
+    {
+        "id": "dd6000e",
+        "slug": "dd6000e",
+        "visible": true,
+        "category": "pathology-lab",
+        "kicker": "Pathology grossing workstation",
+        "title": "Grossing Station",
+        "titleAccent": "DD6000E",
+        "subtitle": "A height-adjustable grossing workstation for safe, efficient and ergonomic handling of tissue specimens in histopathology laboratories.",
+        "description": "The DD6000E combines an advanced dual-airflow ventilation system, integrated formalin safety controls and a user-centred design. It keeps the lab within safety standards while making grossing faster and more comfortable for every operator.",
+        "mediaLabel": "",
+        "image": "/assets/products/dd6000e.webp",
+        "alt": "DD6000E stainless steel grossing station with fume hood, sink, monitor and imaging camera",
+        "customMedia": "",
+        "taglineBold": "CE Certified",
+        "taglineText": "SS 304 Stainless Steel",
+        "features": [],
+        "highlights": [
+            {
+                "title": "Advanced Fume Extraction",
+                "text": "High-efficiency backdraft ventilation up to 1800 CMH keeps exposure within safe limits (< 2 ppm) for a clean, hazard-free workspace."
+            },
+            {
+                "title": "Ergonomic & Height Adjustable",
+                "text": "Adjusts from 2400 to 2700 mm (8 – 9 ft) with electronic feather-touch controls. Built for several users and less fatigue."
+            },
+            {
+                "title": "Integrated Imaging System",
+                "text": "Provision for a high-resolution camera for accurate specimen documentation and faster reporting."
+            },
+            {
+                "title": "Robust Stainless Steel",
+                "text": "SS 304 grade construction: corrosion-resistant, easy to clean and built to last in the lab."
+            },
+            {
+                "title": "Integrated Work Utilities",
+                "text": "Large deep sink with hand rinse, perimeter flushing, magnetic tool holder and hands-free LED lighting."
+            },
+            {
+                "title": "Formalin Safety & Handling",
+                "text": "Built-in formalin dispensing, integrated formalin monitoring and efficient exhaust and filtration."
+            }
+        ],
+        "specsTitle": "At a Glance",
+        "specs": [
+            {
+                "label": "Model",
+                "value": "DD6000E"
+            },
+            {
+                "label": "Airflow capacity",
+                "value": "Up to 1800 CMH"
+            },
+            {
+                "label": "Ventilation",
+                "value": "Dual airflow, high-efficiency backdraft"
+            },
+            {
+                "label": "Exposure level",
+                "value": "Within safe limits (< 2 ppm)"
+            },
+            {
+                "label": "Height adjustment",
+                "value": "2400 – 2700 mm (8 – 9 ft), electronic feather-touch control"
+            },
+            {
+                "label": "Construction",
+                "value": "SS 304 stainless steel"
+            },
+            {
+                "label": "Utilities",
+                "value": "Deep sink with hand rinse, perimeter flushing, magnetic tool holder, hands-free LED lighting"
+            },
+            {
+                "label": "Formalin handling",
+                "value": "Built-in dispensing system, integrated formalin monitoring"
+            },
+            {
+                "label": "Imaging",
+                "value": "Provision for a high-resolution camera"
+            },
+            {
+                "label": "Certification",
+                "value": "CE"
+            }
+        ],
+        "applicationsTitle": "Works with",
+        "applications": [
+            {
+                "image": "/assets/products/dd6000e-monitor.webp",
+                "alt": "Sensaair SA-FM100 formaldehyde monitor",
+                "title": "Formaldehyde Monitor SA-FM100",
+                "text": "Live formalin vapour readings at the station"
+            },
+            {
+                "image": "/assets/products/dd6000e-imaging.webp",
+                "alt": "PIXGRAB PRO gross imaging system with monitor and camera stand",
+                "title": "PIXGRAB PRO",
+                "text": "4K gross imaging with measurement and annotation"
+            }
+        ],
+        "secondaryLabel": "See PIXGRAB PRO imaging",
+        "secondaryLink": "#pixgrab-pro",
+        "quoteName": "DD6000E - Grossing Station",
+        "cardImage": ""
+    },
+    {
+        "id": "pixgrab-pro",
+        "slug": "pixgrab-pro",
+        "visible": true,
+        "category": "pathology-lab",
+        "kicker": "Specimen photo & measurement",
+        "title": "Gross Imaging System",
+        "titleAccent": "PIXGRAB PRO",
+        "subtitle": "Fast, precise imaging for pathology labs: capture, measure and annotate gross specimens in 4K and export them instantly.",
+        "description": "PIXGRAB PRO pairs real-time HD video and 35× zoom with precision autofocus and workflow controls you can adjust. A 3-key foot pedal keeps capture hands-free, and built-in image analysis with measurement and annotation overlays makes grossing faster and documentation compliant in every lab.",
+        "mediaLabel": "",
+        "image": "/assets/products/pixgrab-pro.webp",
+        "alt": "PIXGRAB PRO gross imaging system: camera on a stand over a specimen board, monitor and keyboard",
+        "customMedia": "",
+        "taglineBold": "4K Ultra HD",
+        "taglineText": "Hands-free capture",
+        "features": [
+            "4K Ultra HD imaging",
+            "JPEG & MP4 capture",
+            "1× – 35× digital zoom",
+            "Auto / manual focus",
+            "QR / barcode recognition",
+            "LIS integration (HL7 / API / DB)",
+            "Calibrated measurement",
+            "Image annotation suite",
+            "Session-based data management"
+        ],
+        "highlights": [],
+        "specsTitle": "Technical Specifications",
+        "specs": [
+            {
+                "label": "Imaging",
+                "value": "4K live preview, image & video capture"
+            },
+            {
+                "label": "Camera control",
+                "value": "35× zoom, auto/manual focus & rotation"
+            },
+            {
+                "label": "Measurement",
+                "value": "Calibrated distance & area measurement"
+            },
+            {
+                "label": "Annotation",
+                "value": "Text, shapes & freehand image markup"
+            },
+            {
+                "label": "Reporting",
+                "value": "Undo/Redo with CSV export"
+            },
+            {
+                "label": "Storage",
+                "value": "Automatic session-based media storage"
+            },
+            {
+                "label": "Data management",
+                "value": "Custom file & folder naming"
+            },
+            {
+                "label": "Automation",
+                "value": "Auto session creation & organisation"
+            },
+            {
+                "label": "Connectivity",
+                "value": "QR/barcode scanning & patient identification"
+            },
+            {
+                "label": "System integration",
+                "value": "LIS integration via REST API, HL7, DB & CSV"
+            },
+            {
+                "label": "Workflow",
+                "value": "Hands-free capture using foot pedal"
+            },
+            {
+                "label": "User interface",
+                "value": "Touchscreen-based intuitive operation"
+            },
+            {
+                "label": "Productivity",
+                "value": "Fast, efficient specimen documentation"
+            }
+        ],
+        "applicationsTitle": "Specimen images",
+        "applications": [
+            {
+                "image": "/assets/products/pixgrab-pro-measure.webp",
+                "alt": "Gross specimen on a blue board with distance and area measurements in the PIXGRAB software",
+                "title": "Calibrated measurement",
+                "text": "Distance and area marked on the image"
+            },
+            {
+                "image": "/assets/products/pixgrab-pro-specimen.webp",
+                "alt": "Gross tissue specimen on a blue grossing board with a ruler",
+                "title": "Specimen capture",
+                "text": "Sharp, true-colour gross images"
+            },
+            {
+                "image": "/assets/products/pixgrab-pro-detail.webp",
+                "alt": "Close-up of a heart model showing fine detail",
+                "title": "Fine detail",
+                "text": "4K clarity with up to 35× zoom"
+            },
+            {
+                "image": "/assets/products/pixgrab-pro-station.webp",
+                "alt": "PIXGRAB PRO camera mounted on a grossing station with a foot pedal",
+                "title": "Station mounted",
+                "text": "Fits on a grossing station, foot-pedal controlled"
+            }
+        ],
+        "secondaryLabel": "See the grossing station",
+        "secondaryLink": "#dd6000e",
+        "quoteName": "PIXGRAB PRO - Gross Imaging System",
         "cardImage": ""
     }
 ]

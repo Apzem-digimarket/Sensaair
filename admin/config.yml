@@ -53,6 +53,15 @@ collections:
         label: Show on website
         widget: boolean
         default: true
+      - name: category
+        label: Category
+        widget: select
+        required: false
+        options:
+          - { label: "Air Quality & Gas Monitors", value: monitors }
+          - { label: "Fume Extraction & Filtration", value: fume-extraction }
+          - { label: "Pathology Lab Systems", value: pathology-lab }
+        hint: "The group this product is listed under on the website and in the Products menu. Group names and intros are under Section text."
       - name: title
         label: Title
         hint: "Main name, e.g. SENSAAIR."
@@ -263,11 +272,35 @@ collections:
               - { name: eyebrow, label: Small heading, required: false }
               - { name: title, label: Heading }
               - { name: lede, label: Intro text, widget: text, required: false }
-              - name: showCards
-                label: Show product cards
-                widget: boolean
-                default: true
-                hint: The row of product cards at the top of the section.
+              - name: categories
+                label: Product categories
+                label_singular: Category
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{title}}"
+                hint: "Products are grouped under these, in this order. Pick a product's category in the product itself."
+                fields:
+                  - { name: title, label: Name }
+                  - { name: lede, label: Intro text, widget: text, required: false }
+                  - name: icon
+                    label: Icon
+                    widget: select
+                    required: false
+                    options:
+                      - { label: Particles, value: i-particles }
+                      - { label: Air flow, value: i-wind }
+                      - { label: Shield, value: i-shield }
+                      - { label: Touch screen, value: i-touch }
+                      - { label: Fan, value: i-fan }
+                      - { label: Filter, value: i-filter }
+                      - { label: Gear, value: i-gear }
+                      - { label: Wi-Fi, value: i-wifi }
+                      - { label: Lungs, value: i-lungs }
+                      - { label: Heart, value: i-heart }
+                  - name: id
+                    label: Category ID
+                    hint: "Used in links (sensaair.com/#monitors) and by products. Don't change it after products use it; a new category also needs adding to the product Category list in admin/config.yml."
           - name: range
             label: '"We specialize in" section'
             widget: object

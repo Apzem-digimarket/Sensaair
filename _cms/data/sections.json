@@ -1,13 +1,33 @@
 {
     "products": {
         "eyebrow": "Our products",
-        "title": "Built to protect the people who keep your work running.",
-        "lede": "One watches the air. The other cleans it. Together they turn clean air from a hope into a routine.",
-        "showCards": true
+        "title": "Three product ranges. One goal: safe air at work.",
+        "lede": "Pick a range below to see its products. Open any product for photos, features, full specifications and a quote.",
+        "showCards": true,
+        "categories": [
+            {
+                "id": "monitors",
+                "title": "Air Quality & Gas Monitors",
+                "lede": "Measure what is in the air (dust, formaldehyde, xylene) and get a clear alert before it becomes harmful.",
+                "icon": "i-particles"
+            },
+            {
+                "id": "fume-extraction",
+                "title": "Fume Extraction & Filtration",
+                "lede": "Remove fumes and fine particles where they are made, before anyone breathes them in.",
+                "icon": "i-wind"
+            },
+            {
+                "id": "pathology-lab",
+                "title": "Pathology Lab Systems",
+                "lede": "Equipment for histopathology labs: a safe grossing workstation and a camera system to photograph and measure specimens.",
+                "icon": "i-shield"
+            }
+        ]
     },
     "range": {
-        "eyebrow": "We specialize in",
-        "title": "A complete circle of clean air.",
-        "lede": "From the first reading to the last particle captured, every system we make has one purpose: air your people can breathe without worry."
+        "eyebrow": "Also available",
+        "title": "More solutions, built for your space.",
+        "lede": "Besides the products above, we also supply these systems. Tell us about your space and we will recommend the right one."
     }
 }

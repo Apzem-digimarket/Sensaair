@@ -233,7 +233,7 @@
           h('button', { class: 'icon-btn', 'aria-label': 'Move up', disabled: index === 0, onclick: () => { moveItem(list, index, index - 1); render(); persist('Order saved'); } }, '↑'),
           h('button', { class: 'icon-btn', 'aria-label': 'Move down', disabled: index === list.length - 1, onclick: () => { moveItem(list, index, index + 1); render(); persist('Order saved'); } }, '↓'),
           h('button', { class: 'btn btn-secondary btn-sm', onclick: () => openProductEditor(p) }, 'Edit'),
-          h('a', { class: 'btn btn-ghost btn-sm', href: '../#' + p.slug, target: '_blank', rel: 'noopener', title: 'See it in the preview' }, 'Preview ↗'),
+          h('a', { class: 'btn btn-ghost btn-sm', href: '../products/' + encodeURIComponent(p.slug) + '/', target: '_blank', rel: 'noopener', title: 'See it in the preview' }, 'Preview ↗'),
           h('button', { class: 'btn btn-ghost btn-sm', onclick: () => {
             const copy = Object.assign(clone(p), { id: uid('p'), slug: '', title: p.title + ' (copy)', quoteName: '', visible: false });
             list.splice(index + 1, 0, copy); render(); persist('Copy created (hidden until you switch it on)');
@@ -272,8 +272,12 @@
     const blank = { id: uid('p'), slug: '', visible: true, kicker: '', title: '', titleAccent: '', quoteName: '', subtitle: '', description: '',
       mediaLabel: '', image: '', alt: '', customMedia: '', cardImage: '', taglineBold: 'Clean Air', taglineText: 'Healthy Life',
       features: [], highlights: [], specsTitle: 'Specifications', specs: [], applicationsTitle: 'Typical Applications', applications: [],
-      secondaryLabel: '', secondaryLink: '' };
+      secondaryLabel: '', secondaryLink: '', category: '' };
     const d = Object.assign(blank, existing ? clone(existing) : {});
+    const categorySelect = h('select', { onchange: (ev) => (d.category = ev.target.value) },
+      h('option', { value: '' }, 'No category (shown last)'),
+      (content.section.categories || []).map((c) => h('option', { value: c.id, selected: d.category === c.id }, c.title)));
+    categorySelect.value = d.category;
     const featureRows = d.features.map((t) => ({ text: t }));   // edit strings as rows
 
     // Details
@@ -285,6 +289,7 @@
       h('div', { class: 'grid-2' },
         field('Product type', textInput(d, 'kicker', { maxlength: '80', placeholder: 'e.g. Air Quality Monitor' }), 'Small green label above the title.'),
         field('Name in quote form', textInput(d, 'quoteName', { maxlength: '160', placeholder: 'Automatic: title - product type' }), 'Shown in the quote form’s “Product of interest” list.')),
+      field('Category', categorySelect, 'The group this product is listed under on the website and in the Products menu.'),
       field('Short line', textArea(d, 'subtitle', { maxlength: '300', rows: '2' }), 'One sentence under the title.'),
       field('Description', textArea(d, 'description', { maxlength: '2000', rows: '4' }), 'Optional paragraph.'),
       h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: d.visible, onchange: (ev) => (d.visible = ev.target.checked) }),
@@ -372,7 +377,7 @@
       return true;
     }, {
       submitLabel: existing ? 'Save changes' : 'Add product',
-      headExtra: existing ? h('a', { class: 'btn btn-ghost btn-sm', href: '../#' + existing.slug, target: '_blank', rel: 'noopener' }, 'Preview ↗') : null,
+      headExtra: existing ? h('a', { class: 'btn btn-ghost btn-sm', href: '../products/' + encodeURIComponent(existing.slug) + '/', target: '_blank', rel: 'noopener' }, 'Preview ↗') : null,
     });
     if (!existing) titleInput.focus();
   }
@@ -481,8 +486,6 @@
       field('Small label', textInput(d, 'eyebrow', { maxlength: '80', oninput: (ev) => { d.eyebrow = ev.target.value; dirty(); } })),
       field('Heading', textInput(d, 'title', { maxlength: '200', oninput: (ev) => { d.title = ev.target.value; dirty(); } })),
       field('Introduction', textArea(d, 'lede', { maxlength: '600', rows: '3', oninput: (ev) => { d.lede = ev.target.value; dirty(); } })),
-      h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: d.showCards !== false, onchange: (ev) => { d.showCards = ev.target.checked; dirty(); } }),
-        h('span', {}, h('b', {}, 'Show product cards'), h('small', {}, 'A row of cards under this heading, one per visible product, each linking to the product’s full details.'))),
       h('button', { class: 'btn btn-primary', type: 'submit' }, 'Save'));
     return [h('div', { class: 'page-head' }, h('div', {}, h('h1', {}, 'Section text'), h('p', {}, 'Headings for the products part of the page.'))), form];
   }

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Publishes the Sensaair website → https://www.sensaair.com
 #
-# 1. Builds index.html from _cms/template.html + the content files in _cms/data
+# 1. Builds index.html, the product pages (products/), sitemap.xml and robots.txt from _cms/template.html + the content files in _cms/data
 # 2. Commits the page, product images and content to GitHub (branch main)
 # 3. A GitHub Action rebuilds and publishes the site about a minute later
 #    (the same happens after edits in the online admin, https://www.sensaair.com/admin/).
@@ -20,10 +20,11 @@ step "Getting the latest changes from GitHub (including edits made in the online
 git pull -q --rebase --autostash origin main || fail "Could not merge changes from GitHub. Open Terminal in this folder and run: git status"
 
 step "Building the page"
-php "$CMS/build.php" || fail "Could not build index.html"
+php "$CMS/build.php" || fail "Could not build the website pages"
 
 # Only the website files and the content are published (private files are excluded by .gitignore).
-git add .gitignore index.html assets/products _cms admin .github
+git add .gitignore index.html sitemap.xml robots.txt assets _cms admin .github
+git add -A products 2>/dev/null || true   # product pages, including pages of removed products
 if git diff --cached --quiet; then
   step "No changes since the last publish — the website is already up to date."
 else

@@ -5,7 +5,8 @@
  *
  *   http://127.0.0.1:8772/         live preview, including unpublished changes
  *   http://127.0.0.1:8772/admin/   admin panel
- * The public website (GitHub Pages) only ever receives the built index.html and images.
+ *   http://127.0.0.1:8772/products/<slug>/   preview of a product's own page
+ * The public website (GitHub Pages) only ever receives the built pages (index.html, products/) and images.
  */
 $path = rawurldecode((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
 $root = dirname(__DIR__);
@@ -33,6 +34,24 @@ if ($path === '/' || $path === '/index.html') {
     header('Cache-Control: no-store');
     echo render_page(load_content());
     return true;
+}
+
+// Live preview of a product's own page (products/<slug>/), built from the current content.
+if (preg_match('~^/products/([a-z0-9-]+)/?(index\.html)?$~', $path, $m)) {
+    if (substr($path, -1) !== '/' && empty($m[2])) {
+        header('Location: /products/' . $m[1] . '/', true, 301);
+        return true;
+    }
+    require_once $cms . '/includes/bootstrap.php';
+    require_once $cms . '/includes/render.php';
+    foreach (visible_products($content = load_content()) as $p) {
+        if ($p['slug'] === $m[1]) {
+            header('Content-Type: text/html; charset=utf-8');
+            header('Cache-Control: no-store');
+            echo render_product_page($content, $p);
+            return true;
+        }
+    }
 }
 
 // Admin panel (files live in _cms/admin).

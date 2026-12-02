@@ -16,6 +16,8 @@ define('SECTIONS_FILE', DATA_DIR . '/sections.json');   // { products: {…headi
 define('CONTENT_FILES', [PRODUCTS_FILE, RANGE_FILE, SECTIONS_FILE]);
 define('TEMPLATE_FILE', CMS_DIR . '/template.html');
 define('OUTPUT_FILE', ROOT_DIR . '/index.html');
+define('SITE_URL', 'https://www.sensaair.com');                // the live website (used for page addresses, sharing and sitemap.xml)
+define('PRODUCT_PAGES_DIR', ROOT_DIR . '/products');           // one page per product: products/<slug>/index.html
 define('AUTH_FILE', DATA_DIR . '/auth.php');
 define('ATTEMPTS_FILE', DATA_DIR . '/login-attempts.php');
 
@@ -125,7 +127,7 @@ function write_private(string $path, array $data): void
 function default_content(): array
 {
     return [
-        'section' => ['eyebrow' => 'Our products', 'title' => '', 'lede' => '', 'showCards' => true],
+        'section' => ['eyebrow' => 'Our products', 'title' => '', 'lede' => '', 'showCards' => true, 'categories' => []],
         'products' => [],
         'range' => ['eyebrow' => 'We specialize in', 'title' => '', 'lede' => '', 'items' => []],
     ];
@@ -309,10 +311,27 @@ function sanitize_content(array $in, bool $strict = true): array
         'title' => clean_text($sec['title'] ?? '', 200),
         'lede' => clean_text($sec['lede'] ?? '', 600),
         'showCards' => clean_bool($sec['showCards'] ?? true),
+        'categories' => clean_list($sec['categories'] ?? [], 12, function ($r) {
+            $r = ['id' => slugify(clean_text($r['id'] ?? '', 60)), 'title' => clean_text($r['title'] ?? '', 80),
+                  'lede' => clean_text($r['lede'] ?? '', 300),
+                  'icon' => in_array($r['icon'] ?? '', RANGE_ICONS, true) ? $r['icon'] : ''];
+            return ($r['id'] === '' || $r['title'] === '') ? null : $r;
+        }),
     ], 'products' => [], 'range' => []];
 
+    // Category ids are also anchors on the page (#monitors), so products can't take them.
+    $catIds = [];
+    foreach ($out['section']['categories'] as $i => $cat) {
+        if (isset($catIds[$cat['id']]) || isset(reserved_ids()[$cat['id']])) {
+            unset($out['section']['categories'][$i]);
+            continue;
+        }
+        $catIds[$cat['id']] = true;
+    }
+    $out['section']['categories'] = array_values($out['section']['categories']);
+
     $ids = [];
-    $slugs = reserved_ids();
+    $slugs = reserved_ids() + $catIds;
     foreach (array_slice(is_array($in['products'] ?? null) ? $in['products'] : [], 0, 100) as $p) {
         if (!is_array($p)) {
             continue;
@@ -342,6 +361,7 @@ function sanitize_content(array $in, bool $strict = true): array
             'id' => $id,
             'slug' => $slug,
             'visible' => clean_bool($p['visible'] ?? true),
+            'category' => isset($catIds[$p['category'] ?? '']) ? $p['category'] : '',
             'kicker' => $kicker,
             'title' => $title,
             'titleAccent' => $accent,

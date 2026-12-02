@@ -1,9 +1,9 @@
 [
     {
         "id": "r1",
-        "visible": true,
-        "title": "Air Quality Monitor",
-        "text": "See what's in the air, the moment it changes.",
+        "visible": false,
+        "title": "Air quality & gas monitors",
+        "text": "See what's in the air, from fine dust to formaldehyde and xylene, the moment it changes.",
         "icon": "i-touch",
         "image": "",
         "link": "sensaair",
@@ -12,8 +12,8 @@
     {
         "id": "r2",
         "visible": true,
-        "title": "Room air filtration system",
-        "text": "Fresher air across the whole room, all day long.",
+        "title": "Room air filtration systems",
+        "text": "Cleaner, fresher air across a whole room, all day long.",
         "icon": "i-room",
         "image": "",
         "link": "",
@@ -23,7 +23,7 @@
         "id": "r3",
         "visible": true,
         "title": "Dust-free cabins",
-        "text": "A clean space for work that can't afford a speck.",
+        "text": "An enclosed clean space for work that must stay free of dust.",
         "icon": "i-cabin",
         "image": "",
         "link": "",
@@ -32,8 +32,8 @@
     {
         "id": "r4",
         "visible": true,
-        "title": "Portable Dust Collector systems",
-        "text": "Dust control that moves with your work.",
+        "title": "Portable dust collectors",
+        "text": "Mobile dust extraction that moves with the work.",
         "icon": "",
         "image": "/assets/products/range-portable-dust-collector-systems.webp",
         "link": "",
@@ -42,11 +42,21 @@
     {
         "id": "r5",
         "visible": true,
-        "title": "Portable Fume Extractors systems",
-        "text": "Fumes removed right where they start.",
+        "title": "Portable fume extractors",
+        "text": "Mobile fume extraction for welding, soldering and chemical work.",
         "icon": "",
         "image": "/assets/products/range-portable-fume-extractors-systems.webp",
-        "link": "btfh-700",
+        "link": "",
         "inQuoteForm": true
+    },
+    {
+        "id": "r6",
+        "visible": false,
+        "title": "Pathology lab systems",
+        "text": "Grossing stations and specimen imaging built for safe, accurate work.",
+        "icon": "",
+        "image": "/assets/products/range-pathology-lab-systems.webp",
+        "link": "dd6000e",
+        "inQuoteForm": false
     }
 ]
