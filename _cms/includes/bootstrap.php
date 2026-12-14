@@ -4,8 +4,8 @@
  * Requires PHP 7.4 or newer.
  */
 
-define('CMS_DIR', dirname(__DIR__));                 // aeris sense/_cms
-define('ROOT_DIR', dirname(CMS_DIR));                // aeris sense (the published website)
+define('CMS_DIR', dirname(__DIR__));                 // Sensaair/_cms
+define('ROOT_DIR', dirname(CMS_DIR));                // Sensaair (the published website)
 define('DATA_DIR', CMS_DIR . '/data');
 define('UPLOAD_DIR', ROOT_DIR . '/assets/products/uploads');
 // Content is split into three files so the online editor (admin/config.yml, Sveltia CMS) can manage

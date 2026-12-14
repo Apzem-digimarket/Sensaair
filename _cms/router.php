@@ -1,6 +1,6 @@
 <?php
 /**
- * Local admin + preview for the Sensaair website (run from the "aeris sense" folder):
+ * Local admin + preview for the Sensaair website (run from the "Sensaair" folder):
  *   PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8772 _cms/router.php
  *
  *   http://127.0.0.1:8772/         live preview, including unpublished changes
